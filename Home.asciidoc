@@ -1,6 +1,6 @@
 *Welcome to the devops-demo wiki!*
 
-This project is a homework I did when I participated at the _Operating Systems_ course.
+This project is a homework I did, when I participated at the _Operating Systems_ course.
 
 The task was to simulate different kinds of *paging strategies*.
 
