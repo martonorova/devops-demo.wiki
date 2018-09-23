@@ -8,5 +8,7 @@ The task was to simulate different kinds of *paging strategies*.
 * LRU _(Least Recently Used)_
 * LRU with page locking
 
+The goal of this repository/page is to get familiar with Git and GitHub, being the first step towards discovering *_DevOps_*.
+
 
 
