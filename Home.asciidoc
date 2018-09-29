@@ -1,14 +1,12 @@
 *Welcome to the devops-demo wiki!*
 
-This project is a homework I did, when I participated at the _Operating Systems_ course.
+The goal of this repository is to learn about the paradigms of *DevOps* and to get familiar with the tools, that can put the *DevOps* methodology into practice.
 
-The task was to simulate different kinds of *paging strategies*.
+To be able to test these tools, I use one of my homework tasks from university, a program, that simulates different kinds of _paging strategies_.
 
 * FIFO _(First In First Out)_
 * LRU _(Least Recently Used)_
-* LRU with page locking
-
-The goal of this repository/page is to get familiar with Git and GitHub, being the first step towards discovering *_DevOps_*.
+* LRUPL _(LRU with page locking)_
 
 
 
