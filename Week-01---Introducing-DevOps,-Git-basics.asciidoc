@@ -1,0 +1,17 @@
+* Creating GitHub user, repository, importing a uni project from earlier
+* Creating a Wiki page
+
+*Useful links:*
+
+* DevOps
+** https://devops.com/practitioners-guide-devops/[DevOps Guide]
+** https://aws.amazon.com/devops/what-is-devops/[What is DevOps]
+* Cloud Native Computing
+** https://www.cncf.io/blog/2018/03/08/introducing-the-cloud-native-landscape-2-0-interactive-edition/[Cloud Native Landscape]
+** https://github.com/cncf/landscape[Cloud Native Landscape - GitHub]
+* Learning Git
+** http://git-lectures.github.io/[Git Lectures]
+** https://try.github.io/[Learn Git]
+* Git branching models
+** https://nvie.com/posts/a-successful-git-branching-model/[Git Flow]
+** https://guides.github.com/introduction/flow/[GitHub Flow]
