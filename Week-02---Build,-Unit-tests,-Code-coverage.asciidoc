@@ -9,8 +9,10 @@
 . Integrate automatic build into the project (*Maven*, Gradle)
 .. Learn about how these tools work
 . Write and run unit tests (*JUnit*, NUnit, MSTest, TestNG, etc.)
-. Measure code coverage (OpenCover, JaCoCo, Clover, etc.)
+. Measure code coverage (OpenCover, *JaCoCo*, Clover, etc.)
 .. Add more tests based on code coverage report
+
+
 
 *Useful links*
 
