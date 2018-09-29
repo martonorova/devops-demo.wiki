@@ -1,0 +1,17 @@
+*Week 02 - Build, Unit tests, Code coverage*
+
+* Goal of build systems, dependencies, artifacts
+* Goal of unit tests
+* Goal of code coverage
+
+*Tasks:*
+
+. Integrate automatic build into the project (Maven, Gradle)
+.. Learn about how these tools work
+. Write and run unit tests (JUnit, NUnit, MSTest, TestNG, etc.)
+. Measure code coverage (OpenCover, JaCoCo, Clover, etc.)
+.. Add more tests based on code coverage report
+
+_Useful links_
+
+* https://github.com/junit-team/junit5-samples/blob/r5.3.1/junit5-jupiter-starter-maven/pom.xml[JUnit 5 with Maven sample POM]
