@@ -12,7 +12,7 @@
 . Measure code coverage (OpenCover, JaCoCo, Clover, etc.)
 .. Add more tests based on code coverage report
 
-_Useful links_
+*Useful links*
 
 * https://github.com/junit-team/junit5-samples/blob/r5.3.1/junit5-jupiter-starter-maven/pom.xml[JUnit 5 with Maven sample POM]
 
