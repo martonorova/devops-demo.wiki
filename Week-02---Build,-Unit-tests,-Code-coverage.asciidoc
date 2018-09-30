@@ -19,4 +19,8 @@
 * https://github.com/junit-team/junit5-samples/blob/r5.3.1/junit5-jupiter-starter-maven/pom.xml[JUnit5 with Maven sample POM]
 * https://github.com/howtoprogram/junit5-examples/blob/master/junit5-maven-jacoco-example/pom.xml[Jacoco with JUnit5 sample POM]
 
+_Notes_
+
+* took some time to get the proper dependencies with the right versions to be able to run tests
+
 _In my project, I used the tools with *bold* names_
