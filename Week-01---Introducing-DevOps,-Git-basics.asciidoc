@@ -15,3 +15,10 @@
 * Git branching models
 ** https://nvie.com/posts/a-successful-git-branching-model/[Git Flow]
 ** https://guides.github.com/introduction/flow/[GitHub Flow]
+
+*Hungarian documentation of the tasks*
+
+* GitHub regisztráció, saját repository létrehozása, Git alapfunkciók kipróbálása
+** A GitHub-on való regisztráció és a repository létrehozása után készítettem egy lokális repository-t a *git init* paranccsal, majd hozzácsatoltam a remote repository-t a *git remote add <remote repository címe>* utasítással
+** A forráskód lokális repository-ba való bemásolása után a **git add *.java** paranccsal bállítottam, hogy a Git kövesse ezeket a fájlokat.
+** Az első commit előtt még be kellett állítani néhány személyes információt, hogy később azonosítani lehessen, hogy készítette az adott commit-ot. image::https://github.com/martonorova/devops-demo/blob/master/docs/01/git_user_config.PNG[Configuring user information]
