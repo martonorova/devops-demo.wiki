@@ -24,3 +24,6 @@ _Notes_
 * took some time to get the proper dependencies with the right versions to be able to run tests
 
 _In my project, I used the tools with *bold* names_
+
+*Hungarian documentation of the tasks*
+
