@@ -29,3 +29,9 @@ Ezután már lehetséges volt commit-olni a *git commit -m "<message>"* paranccs
 *Wiki oldal készítése AsciiDoc-ban*
 
 Létrehoztam a Wiki-n a kezdőlapot, majd kipróbáltam az AsciiDoc által nyújtott alapvető formázási lehetőségeket. Eddig a szövegformázáshoz szinte mindig a Microsoft Word programot használtam, érdekes volt kipróbálni egy más megközelítést erre a feladatra.
+
+*GitFlow szimulálása*
+
+A GitFlow szimulálásához egy korábbi projektet használtam fel, amely különböző lapcsere algoritmusokat képes szimulálni. A GitFlow módszert követve létrehoztam egy új branch-et egy új funkció fejlesztésére a *git checkout -b ui-feature* paranccsal. A változtatások után létrehoztam egy Pull Request-et, majd szimuláltam egy code review-t, végül megcsináltam a merge műveletet.
+
+image::https://github.com/martonorova/devops-demo/blob/master/docs/01/merge_ui_feature.PNG[Merging the feature branch] 
