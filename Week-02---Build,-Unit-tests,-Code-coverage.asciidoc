@@ -27,3 +27,6 @@ _In my project, I used the tools with *bold* names_
 
 *Hungarian documentation of the tasks*
 
+. Integrate automatic build into project
+
+
