@@ -41,7 +41,12 @@ Ezután a *mvn package* paranccsal kipróbáltam, hogy működik-e a Maven konfi
 
 *Projekt tesztelése unit tesztekkel, további tesztek írása kód lefedettség alapján*
 
-A projekt unit tesztelését a JUnit 5 keretrendszerrel végeztem. Ehhez szükség volt felvenni néhány függőséget és plugin-t a pom.xml-ben, amelyeknek a kikeresése és helyes verziójának megtalálása eltartott egy ideig. Végül a fent említett példát használtam fel kiindulásnak (https://github.com/junit-team/junit5-samples/blob/r5.3.1/junit5-jupiter-starter-maven/pom.xml[JUnit5 with Maven sample POM])
+A projekt unit tesztelését a JUnit 5 keretrendszerrel végeztem. Ehhez szükség volt felvenni néhány függőséget és plugin-t a pom.xml-ben, amelyeknek a kikeresése és helyes verziójának megtalálása eltartott egy ideig. Végül a fent említett példát használtam fel kiindulásnak (https://github.com/junit-team/junit5-samples/blob/r5.3.1/junit5-jupiter-starter-maven/pom.xml[JUnit5 with Maven sample POM]).
+A tesztek futtatását a *mvn test* paranccsal végeztem el. A tesztek sikeresen lefutottak:
+
+image::https://github.com/martonorova/devops-demo/blob/master/docs/02/mvn_test_result.png[mvn test result]
+
+
 
 
 
