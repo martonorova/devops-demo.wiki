@@ -50,6 +50,8 @@ A kódlefedettség méréséhez A JaCoCo eszközt használtam. A pom.xml fájlt 
 
 image::https://github.com/martonorova/devops-demo/blob/master/docs/02/jacoco_report.png[JaCoCo output]
 
+A mérés idején a Main.java fájlban a különböző kódolási stílusok tanácsaival ellentétben elég sok kódsor szerepelt. Az itt jelenlevő funkcionalitást újabb osztályokba kiszervezve szebbé alakítható a kód, valamint ezek unit tesztelésével tovább növelhető a kódlefedettség. A projekt haladása közben ez a fejlesztés előreláthatólag meg fog valósulni.
+
 
 
 
