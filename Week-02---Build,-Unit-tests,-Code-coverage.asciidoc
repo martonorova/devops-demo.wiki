@@ -25,8 +25,23 @@ _Notes_
 
 _In my project, I used the tools with *bold* names_
 
-*Hungarian documentation of the tasks*
+*_Hungarian documentation of the tasks_*
 
-. Integrate automatic build into project
+*Automatikus build hozzáadása*
+
+Az elérhető automatikus build eszközök közül a Maven-t választottam. A Maven integrálásához felhasználtam az IntelliJ által nyújtot "Add Framework Support..." funkciót, mely automatikusan létrehozott egy alap pom.xml fájlt.
+
+image::https://github.com/martonorova/devops-demo/blob/master/docs/02/intellij_add_maven_support.png[Added Maven support in IntelliJ]
+
+A pom.xml fájlban beállítottam a Java verziót 8-ra a *properties* tag-ek segítségével.
+
+image::https://github.com/martonorova/devops-demo/blob/master/docs/02/configure_java_version.png[Configure Java version]
+
+Ezután a *mvn package* paranccsal kipróbáltam, hogy működik-e a Maven konfiguráció, amely a *BUILD SUCCESS* üzenettel jelzte, hogy sikeresen befejeződött build.
+
+*Projekt tesztelése unit tesztekkel, további tesztek írása kód lefedettség alapján*
+
+
+
 
 
