@@ -46,6 +46,12 @@ A tesztek futtatását a *mvn test* paranccsal végeztem el. A tesztek sikeresen
 
 image::https://github.com/martonorova/devops-demo/blob/master/docs/02/mvn_test_result.png[mvn test result]
 
+A kódlefedettség méréséhez A JaCoCo eszközt használtam. A pom.xml fájlt kiegészítettem fent említett példa alapján (https://github.com/howtoprogram/junit5-examples/blob/master/junit5-maven-jacoco-example/pom.xml[Jacoco with JUnit5 sample POM]). A JaCoCo több formátumban is elmenti a mérés eredményét, én a html fájlt vizsgáltam és ez alapján írtam még egy-két tesztet, hogy jobb legyen a kódlefedettség. Az eredmény:
+
+image::https://github.com/martonorova/devops-demo/blob/master/docs/02/jacoco_report.png[JaCoCo output]
+
+
+
 
 
 
