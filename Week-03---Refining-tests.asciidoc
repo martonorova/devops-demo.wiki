@@ -6,7 +6,17 @@ _Cél:_
 
 A unit tesztekben különválasztani a teszthez szükséges bemeneti és elvárt adatokat a teszt logikájától, hogy ne legyenek a következő képen látható esethez hasonló tesztek.
 
-image::https://github.com/martonorova/devops-demo/blob/master/docs/02/many_assert_in_one_test.png[Original test structure]
+[source,java]
+----
+@Test
+void test() {
+	assertEquals('A', lpl.allocate(1));
+	assertEquals('B', lpl.allocate(2));
+	assertEquals('C', lpl.allocate(3));
+	assertEquals('D', lpl.allocate(4));
+	assertEquals('*', lpl.allocate(5));	
+}
+----
 
 _Megoldás menete:_
 
