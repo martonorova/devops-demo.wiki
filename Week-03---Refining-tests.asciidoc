@@ -25,7 +25,7 @@ Elsőre nem sikerült jól megírni a tesztet, mert a tesztelt funkcióhoz a tes
 
 Második próbának készítettem *@BeforeAll* annotációval ellátott inicializáló metódust, melyben értéket adtam az immáron statikus lapcsere algoritmust tároló változónak. Így már sikereresen lefutottak a tesztek, azonban a statikus tagváltozót ebben az esetben nem tartottam túl elegáns megoldásnak.
 
-Végül azt a megoldást választottam, hogy a teszthez szükséges adatokat előállító Ún. _factory_ metódusban hoztam létre az algoritmust tároló változót, majd ezt átadtam a tesztnek a teszt bemeneti és elvást adataival együtt.
+Végül azt a megoldást választottam, hogy a teszthez szükséges adatokat előállító Ún. _factory_ metódusban hoztam létre az algoritmust tároló változót, majd ezt átadtam a tesztnek a teszt bemeneti és elvást adataival együtt:
 
 [source,java]
 ----
@@ -46,3 +46,5 @@ static Stream<Arguments> testAllocateProvider() {
         );
 }
 ----
+
+Majd átírtam ez alapján a többi hasonló unit tesztet.
