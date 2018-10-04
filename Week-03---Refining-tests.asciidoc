@@ -1,0 +1,38 @@
+*_Hungarian documentation of the tasks_*
+
+*Unit tesztek fejlesztése*
+
+_Cél:_
+
+A unit tesztekben különválasztani a teszthez szükséges bemeneti és elvárt adatokat a teszt logikájától, hogy ne legyenek a következő képen látható esethez hasonló tesztek.
+
+image::https://github.com/martonorova/devops-demo/blob/master/docs/02/many_assert_in_one_test.png[Original test structure]
+
+_Megoldás menete:_
+
+A kitűzött célt a JUnit 5 által kínált *@ParameterizedTest* és  *@MethodSource*  segítségével oldottam meg (https://junit.org/junit5/docs/current/user-guide/#writing-tests-parameterized-tests[ParameterizedTest Guide]).
+Elsőre nem sikerült jól megírni a tesztet, mert a tesztelt funkcióhoz a teszt osztály egy tagváltozóját használtam, ami a parametrikus teszt esetén mindig újra létrejött. Ez azt eredményezte, hogy a különböző bemenetek egymástól függetlenül kerültek bele a lapcsere algoritmusba, melynek működése pedig nagyban függ a korábban kapott értékektől.
+
+Második próbának készítettem *@BeforeAll* annotációval ellátott inicializáló metódust, melyben értéket adtam az immáron statikus lapcsere algoritmust tároló változónak. Így már sikereresen lefutottak a tesztek, azonban a statikus tagváltozót ebben az esetben nem tartottam túl elegáns megoldásnak.
+
+Végül azt a megoldást választottam, hogy a teszthez szükséges adatokat előállító Ún. _factory_ metódusban hoztam létre az algoritmust tároló változót, majd ezt átadtam a tesztnek a teszt bemeneti és elvást adataival együtt.
+
+[source,java]
+----
+@ParameterizedTest
+@MethodSource("testAllocateProvider")
+void testAllocate(char frameName, int counter, LRUPL lrupl) {
+        assertEquals(frameName, lrupl.allocate(counter));
+}
+
+static Stream<Arguments> testAllocateProvider() {
+	LRUPL lrupl = new LRUPL();
+	return Stream.of(
+	        Arguments.of('A', 1, lrupl),
+                Arguments.of('B', 2, lrupl),
+                Arguments.of('C', 3, lrupl),
+                Arguments.of('D', 4, lrupl),
+                Arguments.of('*', 5, lrupl)
+        );
+}
+----
