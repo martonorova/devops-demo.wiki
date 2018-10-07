@@ -51,6 +51,8 @@ Majd átírtam ez alapján a többi hasonló unit tesztet.
 
 A parametrikus tesztekkel egy problema volt, hogy amikor az egyik hibat jelez, akkor a Maven-ben csak az latszik, hogy a parametrikus teszt hanyadik futasa okozta a hibat. Azt nem mutatja, hogy mik voltak a bemenetek, ezert nehez megtalalni, hogy pontosan melyik teszt okozta a hibat.
 
-Erre problemara a JUnit 5 azt a megoldast nyujtja, hogy a parametrikus teszteknek lehet egy 'name' parametert adni, amivel ki lehet iratni a meghivott teszt parametereit (https://junit.org/junit5/docs/current/user-guide/#writing-tests-display-names[Customizing display names]).
+Erre problemara a JUnit 5 azt a megoldast nyujtja, hogy a parametrikus teszteknek lehet egy *'name'* parametert adni, amivel ki lehet iratni a meghivott teszt parametereit (https://junit.org/junit5/docs/current/user-guide/#writing-tests-display-names[Customizing display names]).
 
-Alkalmazam ezt, azonban a kimenet tovabbra sem valtozott. 
+Alkalmaztam ezt, azonban a kimenet tovabbra sem valtozott. Egy kis kutakodas utan ratalaltam, hogy a Maven Surefire plugin-je nincs meg felkeszitve a JUnit 5 egyes annotacioira, tobbek kozott a fenti esetre sem (https://github.com/junit-team/junit5/issues/990[Surefire Plugin should evaluate @DisplayName]). Ugyan ez nem ugyanaz az annotacio, de a celja hasonlo, ebbol gondoltam, hogy az en megoldasom sem fog mukodni. Azonban az issue kommentjeinek olvasgatasa kozben kiderult, hogy a Gradle kepes ezt a funkciot tamogatni. Ezert attertem Maven-rol Gradle-re. Es igy mar lathatoak voltak a tesztek egyedi nevei:
+
+image::https://github.com/martonorova/devops-demo/blob/master/docs/03/custom_param_test_names.png[Custom parameterized test names]
