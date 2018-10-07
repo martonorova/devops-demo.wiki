@@ -51,4 +51,6 @@ Majd átírtam ez alapján a többi hasonló unit tesztet.
 
 A parametrikus tesztekkel egy problema volt, hogy amikor az egyik hibat jelez, akkor a Maven-ben csak az latszik, hogy a parametrikus teszt hanyadik futasa okozta a hibat. Azt nem mutatja, hogy mik voltak a bemenetek, ezert nehez megtalalni, hogy pontosan melyik teszt okozta a hibat.
 
-Erre problemara a JUnit 5 azt a megoldast nyujtja, hogy a parametrikus teszteknek lehet egy 'name' parametert adni, amivel ki lehet iratni a meghivott teszt parametereit. (
+Erre problemara a JUnit 5 azt a megoldast nyujtja, hogy a parametrikus teszteknek lehet egy 'name' parametert adni, amivel ki lehet iratni a meghivott teszt parametereit (https://junit.org/junit5/docs/current/user-guide/#writing-tests-display-names[Customizing display names]).
+
+Alkalmazam ezt, azonban a kimenet tovabbra sem valtozott. 
