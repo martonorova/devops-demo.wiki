@@ -1,0 +1,36 @@
+*CI tools*
+
+* https://travis-ci.org/[Travis]
+* https://jenkins.io/[Jenkins]
+
+*_Tasks_*
+
+* Implement CI process for repository with both tools
+** after a git push, the process should automatically start (compiling, unit and integration testing, generating test report)
+
+*_Hungarian documentation of the tasks_*
+
+*Travis CI*
+
+Elsokent a Travis CI eszkozt probaltam ki. Regisztracio utan hozzaadtam a projektemhez egy .tracvis.yml fajlt a kovetkezo tartalommal:
+[source,yml]
+----
+language: java
+----
+Majd commitoltam es pusholtam a valtoztatasokat, azonban a build nem sikerult. A kovetkezo hibazenetet irta ki:
+[source,bash]
+----
+The command "eval ./gradlew assemble " failed. Retrying, 2 of 3.
+/home/travis/.travis/job_stages: line 246: ./gradlew: Permission denied
+The command "eval ./gradlew assemble " failed. Retrying, 3 of 3.
+/home/travis/.travis/job_stages: line 246: ./gradlew: Permission denied
+The command "eval ./gradlew assemble " failed 3 times.
+The command "./gradlew assemble" failed and exited with 126 during .
+Your build has been stopped.
+----
+Erre a problemara a kovetkezo linken talaltam megoldast: https://stackoverflow.com/questions/33820638/travis-yml-gradlew-permission-denied[Solution for ./gradlew Permission Denied on Travis]. Ez alapjan a gradlew fajlt kellet futtathatova tenni a Travis szamara.
+
+
+
+
+
