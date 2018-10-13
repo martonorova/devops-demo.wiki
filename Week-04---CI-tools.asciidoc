@@ -30,6 +30,41 @@ Your build has been stopped.
 ----
 Erre a problemara a kovetkezo linken talaltam megoldast: https://stackoverflow.com/questions/33820638/travis-yml-gradlew-permission-denied[Solution for ./gradlew Permission Denied on Travis]. Ez alapjan a gradlew fajlt kellet futtathatova tenni a Travis szamara.
 
+A tesztek eredmenyet a Travis-szel nem tudtam ugy megjeleniteni, mint ahogy lokalisan mukodott. Ezert a _gradle.build_ fajlban kiegeszitettem a test task-ot, hogy a tesztek eredmenyet a consol-ra is log-olja a Gradle:
+
+[source,gradle]
+----
+test {
+    useJUnitPlatform()
+    testLogging {
+        events "passed", "skipped", "failed"
+        exceptionFormat = "full"
+    }
+}
+----
+
+Igy vegul ezt a kimenetet kaptam a Travis-en:
+
+*--------------TODO kep*
+
+
+*Jenkins*
+
+A Jenkins-t az oran megismert modszerrel, Docker segitsegevel futtattam. Ehhez eloszor telepitenem kellett a Dockert, amit a kovetkezo leiras alapjan tettem meg: https://docs.docker.com/install/linux/docker-ce/ubuntu/[Install Docker-CE on Ubuntu].
+Majd beallitottam, hogy a Docker parancsok kiadasahoz ne kelljen mindig a *sudo* parancsot hasznalni (Forras: https://techoverflow.net/2017/03/01/solving-docker-permission-denied-while-trying-to-connect-to-the-docker-daemon-socket/[Solving Docker permission denied]):
+
+[source,bash]
+----
+sudo usermod -a -G docker $USER
+----
+
+Majd a kovetkezo paranccsal inditottam a Jenkins-t tartalmazo Docker kontenert:
+
+[source,bash]
+----
+docker run -d -p 8080:8080 -v jenkins_home:/var/jenkins_home jenkins/jenkins:lts
+----
+
 
 
 
