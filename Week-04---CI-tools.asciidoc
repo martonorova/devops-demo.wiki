@@ -46,6 +46,16 @@ test {
 Igy vegul ezt a kimenetet kaptam a Travis-en (reszlet a vegerol):
 
 *--------------TODO kep*
+[source,travis]
+----
+logictest.FIFOTest > testAllocate(char, int, FIFO)[8] PASSED
+logictest.FIFOTest > testFramesWithMaxAllocTime() PASSED
+> Task :check
+BUILD SUCCESSFUL in 19s
+3 actionable tasks: 2 executed, 1 up-to-date
+The command "./gradlew check" exited with 0.
+Done. Your build exited with 0.
+----
 
 
 *Jenkins*
