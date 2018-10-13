@@ -45,7 +45,6 @@ test {
 
 Igy vegul ezt a kimenetet kaptam a Travis-en (reszlet a vegerol):
 
-*--------------TODO kep*
 [source,travis]
 ----
 logictest.FIFOTest > testAllocate(char, int, FIFO)[8] PASSED
