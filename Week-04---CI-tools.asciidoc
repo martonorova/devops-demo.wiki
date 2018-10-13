@@ -43,7 +43,7 @@ test {
 }
 ----
 
-Igy vegul ezt a kimenetet kaptam a Travis-en:
+Igy vegul ezt a kimenetet kaptam a Travis-en (reszlet a vegerol):
 
 *--------------TODO kep*
 
@@ -65,7 +65,14 @@ Majd a kovetkezo paranccsal inditottam a Jenkins-t tartalmazo Docker kontenert:
 docker run -d -p 8080:8080 -v jenkins_home:/var/jenkins_home jenkins/jenkins:lts
 ----
 
+Ezutan beleptem a Jenkins oldalara es letrehoztam a _devposCI_ nevu projektet. A konfiguracional beallitottam a Git repository cimet, valamint, hogy percenkent ellenorizze, hogy van-e valtozas (ez az idokoz nagyon pazarlo es eredmenyezyhet tobb build-et egyszerre, de a technologia kiprobalasara alkalmas).
 
+A build beallitasanal megadtam, hogy Gradle script-et futtasson Gradle Wrapper segitsegevel (_gradlew_ a gyoker konyvtarban talalhato), valamint azt, hogy futtassa le a JaCoCo kodfedettseg jelentest generalo task-ot is.
+
+Post-build feladatnak beallitottam, hogy mentse el a Gradle es a JaCoCo altal generalt html formatumu jelenteseket a HTML Publisher Plugin segitsegevel.
+
+A build lefutattasa utan ezt a kimenetet kaptam:
+*----------------TODO kepek*
 
 
 
