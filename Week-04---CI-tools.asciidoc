@@ -83,5 +83,9 @@ Post-build feladatnak beallitottam, hogy mentse el a Gradle es a JaCoCo altal ge
 A build lefutattasa utan ezt a kimenetet kaptam:
 *----------------TODO kepek*
 
+image::https://github.com/martonorova/devops-demo/blob/master/docs/04/jenkins_console_output.png[Jenkins console output]
+
+image::https://github.com/martonorova/devops-demo/blob/master/docs/04/jenkins_project_view.png[Jenkins project view]
+
 
 
