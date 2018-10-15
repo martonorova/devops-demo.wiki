@@ -59,6 +59,8 @@ Done. Your build exited with 0.
 
 *Jenkins*
 
+*TODO* create GitHub webhook
+
 A Jenkins-t az oran megismert modszerrel, Docker segitsegevel futtattam. Ehhez eloszor telepitenem kellett a Dockert, amit a kovetkezo leiras alapjan tettem meg: https://docs.docker.com/install/linux/docker-ce/ubuntu/[Install Docker-CE on Ubuntu].
 Majd beallitottam, hogy a Docker parancsok kiadasahoz ne kelljen mindig a *sudo* parancsot hasznalni (Forras: https://techoverflow.net/2017/03/01/solving-docker-permission-denied-while-trying-to-connect-to-the-docker-daemon-socket/[Solving Docker permission denied]):
 
