@@ -87,5 +87,6 @@ image::https://github.com/martonorova/devops-demo/blob/master/docs/04/jenkins_co
 image::https://github.com/martonorova/devops-demo/blob/master/docs/04/jenkins_project_view.png[Jenkins project view]
 
 *TODO JUnit Publisher kep*
+Tests Results Analyzer
 
 
