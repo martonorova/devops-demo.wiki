@@ -81,7 +81,6 @@ A build beallitasanal megadtam, hogy Gradle script-et futtasson Gradle Wrapper s
 Post-build feladatnak beallitottam, hogy mentse el a Gradle es a JaCoCo altal generalt html formatumu jelenteseket a HTML Publisher Plugin segitsegevel.
 
 A build lefutattasa utan ezt a kimenetet kaptam:
-*----------------TODO kepek*
 
 image::https://github.com/martonorova/devops-demo/blob/master/docs/04/jenkins_console_output.png[Jenkins console output]
 
