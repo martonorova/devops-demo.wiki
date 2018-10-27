@@ -1,0 +1,11 @@
+*Tasks*
+
+* Run application in Docker container
+* REST-API
+* database connection (in container)
+
+*Helpful links*
+
+* https://spring.io/guides/gs/accessing-data-mysql/[Spring Boot with MySQL]
+* https://hub.docker.com/_/mysql/[DockerHub - MySQL]
+* https://www.callicoder.com/spring-boot-docker-example/[Dockerize Spring Boot]
