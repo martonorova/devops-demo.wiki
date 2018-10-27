@@ -9,3 +9,5 @@
 * https://spring.io/guides/gs/accessing-data-mysql/[Spring Boot with MySQL]
 * https://hub.docker.com/_/mysql/[DockerHub - MySQL]
 * https://www.callicoder.com/spring-boot-docker-example/[Dockerize Spring Boot]
+* https://springbootdev.com/2018/01/08/docker-spring-boot-and-spring-data-jpa-mysql-rest-api-example-with-docker-with-docker-compose/[Spring Boot + MySQL docker-compose]
+* https://medium.com/@itsromiljain/docker-compose-file-to-run-rest-spring-boot-application-container-and-mysql-container-775f15d21416[Spring Boot + MySQL docker-compose (Medium)]
