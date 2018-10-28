@@ -85,6 +85,24 @@ Az alkalmazashoz tartozo Dockerfile tartalma:
 
 *TODO* dockerfile kep
 
+[source,docker]
+----
+# Start with a base image containing Java runtime
+FROM openjdk:8-jdk-alpine
+
+# Make port 8080 available to the world outside this container
+EXPOSE 8080
+
+# The application's jar file
+ARG JAR_FILE=build/libs/devops-demo-0.1.0.jar
+
+# Add the application's jar to the container
+ADD ${JAR_FILE} devops-demo.jar
+
+# Run the jar file 
+ENTRYPOINT ["java","-jar","/devops-demo.jar"]
+----
+
 Ezutan letrehoztam egy image-t es elinditottam egy kontenert az alkalmazassal:
 
 [source,bash]
@@ -163,6 +181,6 @@ services:
       - DATABASE_PORT=3306
 ----
 
-A ket kontener osszekapcsolasahoz a docker-compose-t hasznaltam. Ez egy darabig nem sikerult, mert hiaba inditottam eloszor az adatbazis kontenert (a _docker-compose.yml_ fajlban `depends_on` kulcsszoval), a Spring nem tudott csatlakozni hozza. Ezert hozzaadtam meg a `restart: on-failure` elemet, hogy ha nem sikerul elerni az adatbazist, akkor induljon ujra  kontnener. Ekkor mar mukodott az alkalmazas
+A ket kontener osszekapcsolasahoz a docker-compose-t hasznaltam. Ez egy darabig nem sikerult, mert hiaba inditottam eloszor az adatbazis kontenert (a _docker-compose.yml_ fajlban `depends_on` kulcsszoval), a Spring nem tudott csatlakozni hozza. Ezert hozzaadtam meg a `restart: on-failure` elemet, hogy ha nem sikerul elerni az adatbazist, akkor induljon ujra  kontnener. Ekkor mar mukodott az alkalmazas es az adatbazis is.
 
 
