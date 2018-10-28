@@ -46,7 +46,7 @@ Az alkalmazasnak tudunk kuldeni egy szimulacio futtatasahoz szukseges adatokat t
 Pelda:
 *TODO* kep insomniabol
 
-A localhost:8080/simulate cimre elkuldott JSON:
+A `localhost:8080/simulate` cimre elkuldott JSON:
 [source,json]
 ----
 {
@@ -93,7 +93,7 @@ docker build -t devops-demo .
 docker run -d -p 8080:8080 devops-demo
 ----
 
-A korabbi JSON-t elkuldve a localhost:8080/simulate cimre megkaptam a megfelelo valaszt (ugyanazt, mint az elobb)
+A korabbi JSON-t elkuldve a `localhost:8080/simulate` cimre megkaptam a megfelelo valaszt (ugyanazt, mint az elobb)
 
 *Adatbazis es alkalmazas osszekapcsolasa _docker-compose_ segitsegevel*
 
@@ -123,5 +123,46 @@ dependencies {
 
 Ezutan a https://github.com/martonorova/devops-demo/blob/master/src/main/resources/application.properties[application.properties] fajlban megadtam az alkalmazasnak az adatbazis elerhetosegeit (az ertekeket kornyezeti valtozok segitsevel kapja meg, amiket majd a _docker-compose_-hoz tartozo fajlban adunk meg)
 
-https://github.com/martonorova/devops-demo/blob/master/src/main/java/logic/Simulation.java[Simulation.java]
+Letrehoztam egy entitast, amely az egyes lefuttatott szimulaciok adatait tarolja (https://github.com/martonorova/devops-demo/blob/master/src/main/java/logic/Simulation.java[Simulation.java]), majd letrhehoztam a https://github.com/martonorova/devops-demo/blob/master/src/main/java/logic/SimulationRepository.java[SimulationRepository.java] interface-t, amely alapjan el tudjuk majd erni az adatbazist a Java kodbol. Ezutan kibovitettem a REST-API-t megvalosito https://github.com/martonorova/devops-demo/blob/master/src/main/java/logic/RESTController.java[RESTController.java] osztalyt, hogy minden egyes lefuttatott szimulaciot mentsen el, valamint, hogy le lehessen kerdezni a mar lefuttatott szimulaciokat.
+
+_docker-compose_
+
+A _docker-compose.yml_ fajl tartalma:
+
+[source,yml]
+----
+version: '3'
+
+services:
+  db:
+    image: mysql:latest
+    environment:
+      - MYSQL_ROOT_PASSWORD=password
+      - MYSQL_DATABASE=devops_demo_db
+      - MYSQL_USER=user
+      - MYSQL_PASSWORD=userpw
+    volumes:
+      - /tmp/data/mysql
+  devops-demo-app:
+    restart: on-failure
+    image: devops-demo
+    build:
+      context: ./
+      dockerfile: Dockerfile
+    depends_on:
+      - db
+    ports:
+      - 8080:8080
+    volumes:
+      - /tmp/data/devops-demo-app
+    environment:
+      - DATABASE_HOST=db
+      - DATABASE_NAME=devops_demo_db
+      - DATABASE_USER=user
+      - DATABASE_PASSWORD=userpw
+      - DATABASE_PORT=3306
+----
+
+A ket kontener osszekapcsolasahoz a docker-compose-t hasznaltam. Ez egy darabig nem sikerult, mert hiaba inditottam eloszor az adatbazis kontenert (a _docker-compose.yml_ fajlban `depends_on` kulcsszoval), a Spring nem tudott csatlakozni hozza. Ezert hozzaadtam meg a `restart: on-failure` elemet, hogy ha nem sikerul elerni az adatbazist, akkor induljon ujra  kontnener. Ekkor mar mukodott az alkalmazas
+
 
