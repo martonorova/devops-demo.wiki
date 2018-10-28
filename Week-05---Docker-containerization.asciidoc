@@ -11,3 +11,90 @@
 * https://www.callicoder.com/spring-boot-docker-example/[Dockerize Spring Boot]
 * https://springbootdev.com/2018/01/08/docker-spring-boot-and-spring-data-jpa-mysql-rest-api-example-with-docker-with-docker-compose/[Spring Boot + MySQL docker-compose]
 * https://medium.com/@itsromiljain/docker-compose-file-to-run-rest-spring-boot-application-container-and-mysql-container-775f15d21416[Spring Boot + MySQL docker-compose (Medium)]
+
+*_Hungarian documentation of the tasks done_*
+
+*MySQL kontener keszitese, kiprobalasa*
+
+Elso lepeskent elinditottam egy Docker kontenert a hivatalos MySQL image-t felhasznalva:
+[source,bash]
+----
+docker run --name mysql-test -e MYSQL_ROOT_PASSWORD=password -d mysql:latest
+----
+Output:
+[source,bash]
+----
+06a93c0599e38f096642abca81ae6c6636ee9ab79e9b070f4ac53489e8297aae
+----
+
+Majd beleptem a kontener shell-be es kiprobaltam, hogy mukodik-e a MySQL:
+
+[source,bash]
+----
+docker exec -it mysql-test bash
+----
+
+A kepen lathato, hogy sikerult belepni es mukodik a mysql.
+
+*TODO* kep
+
+*REST API keszites az alkalmazashoz*
+
+A REST API megvalositasahoz a Spring Boot keretrendszert hasznaltam.
+Az alkalmazasnak tudunk kuldeni egy szimulacio futtatasahoz szukseges adatokat tartalmazo JSON-t, valaszul pedig megkapjuk az eredmenyt tartalmazo JSON-t.
+
+Pelda:
+*TODO* kep insomniabol
+
+A localhost:8080/simulate cimre elkuldott JSON:
+[source,json]
+----
+{
+	"algorithmType": "FIFO",
+	"referredPageIDs": [
+		1,
+		2,
+		3,
+		4,
+		1,
+		5
+	]
+}
+----
+
+Eredmeny:
+[source,json]
+----
+{
+	"algorithmType": "FIFO",
+	"usedFrameNames": [
+		"A",
+		"B",
+		"C",
+		"D",
+		"-",
+		"A"
+	],
+	"pageFails": 5
+}
+----
+
+*Docker kontener keszitese az alkalmazashoz*
+
+Az alkalmazashoz tartozo Dockerfile tartalma:
+
+*TODO* dockerfile kep
+
+Ezutan letrehoztam egy image-t es elinditottam egy kontenert az alkalmazassal:
+
+[source,bash]
+----
+docker build -t devops-demo .
+docker run -d -p 8080:8080 devops-demo
+----
+
+A korabbi JSON-t elkuldve a localhost:8080/simulate cimre megkaptam a megfelelo valaszt (ugyanazt, mint az elobb)
+
+*Adatbazis es alkalmazas osszekapcsolasa _docker-compose_ segitsegevel*
+
+
