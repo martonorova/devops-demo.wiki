@@ -97,4 +97,31 @@ A korabbi JSON-t elkuldve a localhost:8080/simulate cimre megkaptam a megfelelo 
 
 *Adatbazis es alkalmazas osszekapcsolasa _docker-compose_ segitsegevel*
 
+_Adatbazis beallitasa az alkalmazasban_
+
+Az adatbazis kezelesehez a Spring Data JPA-t hasznaltam, ehhez ki kellett bovitenem a build.gradle fajlban a dependencies reszt:
+
+[source,gradle]
+----
+dependencies {
+
+    compile("org.springframework.boot:spring-boot-starter-web")
+    
+    // JPA Data (We are going to use Repositories, Entities, Hibernate, etc...)
+    compile 'org.springframework.boot:spring-boot-starter-data-jpa'
+
+    // Use MySQL Connector-J
+    compile 'mysql:mysql-connector-java'
+    
+    testCompile group: 'org.junit.jupiter', name: 'junit-jupiter-api', version:'5.1.0'
+    testCompile group: 'org.junit.jupiter', name: 'junit-jupiter-params', version:'5.1.0'
+    testCompile group: 'org.junit.jupiter', name: 'junit-jupiter-engine', version:'5.1.0'
+    
+    testCompile('org.springframework.boot:spring-boot-starter-test')
+}
+----
+
+Ezutan a https://github.com/martonorova/devops-demo/blob/master/src/main/resources/application.properties[application.properties] fajlban megadtam az alkalmazasnak az adatbazis elerhetosegeit (az ertekeket kornyezeti valtozok segitsevel kapja meg, amiket majd a _docker-compose_-hoz tartozo fajlban adunk meg)
+
+https://github.com/martonorova/devops-demo/blob/master/src/main/java/logic/Simulation.java[Simulation.java]
 
