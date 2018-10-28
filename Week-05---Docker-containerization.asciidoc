@@ -36,7 +36,7 @@ docker exec -it mysql-test bash
 
 A kepen lathato, hogy sikerult belepni es mukodik a mysql.
 
-*TODO* kep
+image::https://github.com/martonorova/devops-demo/blob/master/docs/05/mysql_container_login.png[mysql_container_login]
 
 *REST API keszites az alkalmazashoz*
 
@@ -44,64 +44,15 @@ A REST API megvalositasahoz a Spring Boot keretrendszert hasznaltam.
 Az alkalmazasnak tudunk kuldeni egy szimulacio futtatasahoz szukseges adatokat tartalmazo JSON-t, valaszul pedig megkapjuk az eredmenyt tartalmazo JSON-t.
 
 Pelda:
-*TODO* kep insomniabol
 
-A `localhost:8080/simulate` cimre elkuldott JSON:
-[source,json]
-----
-{
-	"algorithmType": "FIFO",
-	"referredPageIDs": [
-		1,
-		2,
-		3,
-		4,
-		1,
-		5
-	]
-}
-----
+image::https://github.com/martonorova/devops-demo/blob/master/docs/05/rest-test-insomnia.png[rest_test_insomnia]
 
-Eredmeny:
-[source,json]
-----
-{
-	"algorithmType": "FIFO",
-	"usedFrameNames": [
-		"A",
-		"B",
-		"C",
-		"D",
-		"-",
-		"A"
-	],
-	"pageFails": 5
-}
-----
 
 *Docker kontener keszitese az alkalmazashoz*
 
 Az alkalmazashoz tartozo Dockerfile tartalma:
 
-*TODO* dockerfile kep
-
-[source,docker]
-----
-# Start with a base image containing Java runtime
-FROM openjdk:8-jdk-alpine
-
-# Make port 8080 available to the world outside this container
-EXPOSE 8080
-
-# The application's jar file
-ARG JAR_FILE=build/libs/devops-demo-0.1.0.jar
-
-# Add the application's jar to the container
-ADD ${JAR_FILE} devops-demo.jar
-
-# Run the jar file 
-ENTRYPOINT ["java","-jar","/devops-demo.jar"]
-----
+image::https://github.com/martonorova/devops-demo/blob/master/docs/05/dockerfile.png[dockerfile]
 
 Ezutan letrehoztam egy image-t es elinditottam egy kontenert az alkalmazassal:
 
