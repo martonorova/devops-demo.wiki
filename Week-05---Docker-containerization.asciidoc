@@ -43,7 +43,7 @@ image::https://github.com/martonorova/devops-demo/blob/master/docs/05/mysql_cont
 A REST API megvalositasahoz a Spring Boot keretrendszert hasznaltam.
 Az alkalmazasnak tudunk kuldeni egy szimulacio futtatasahoz szukseges adatokat tartalmazo JSON-t, valaszul pedig megkapjuk az eredmenyt tartalmazo JSON-t.
 
-Pelda:
+Pelda (Insomnia):
 
 image::https://github.com/martonorova/devops-demo/blob/master/docs/05/rest-test-insomnia.png[rest_test_insomnia]
 
