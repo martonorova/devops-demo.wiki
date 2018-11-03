@@ -61,3 +61,5 @@ Az eredmeny: a build sikeresen lefutott es a letrejott Docker image felkerult a 
 *Deploy to AWS Elastic Beanstalk*
 
 
+
+
