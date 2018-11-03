@@ -47,3 +47,17 @@ Mint lathato, a letrejott kontener a host gep Docker socket-jet hasznalja (forra
 Ezutan beleptem a kontenerbe a `docker exec -it -u root jenkinsdocker bash` paranccsal es feltelepitettem a Docker-t a hivatalos dokumentacio szerint (https://docs.docker.com/install/linux/docker-ce/debian/[Docker CE for Debian])
 
 A kovetkezo lepes az volt, hogy a par hettel korabban elkeszitett Jenkins-bol (https://github.com/martonorova/devops-demo/wiki/Week-04---CI-tools[Week-04 CI tools]) atmasoltam a mar meglevo projektet. Ehhez a host gepen kellet az egyik volume-bol a masikba atmasolni a `workplace` es a `jobs` mappak tartalmat, figyelve arra, hogy az atmasolt fajlok tulajdonosa az eredeti maradjon es ne `root` legyen, hogy a Jenkins hozzajuk tudjon ferni.
+
+_Megjegyzes: Eloszor ugy probalkoztam, hogy  a korabbi Jenkins kontener volume-hoz csatolta az ujat, plusz meg hozzacsatoltam a host docker.sock-t is. Ez oda vezetett, hogy semelyik kontener sem mukodott. Pozitivum viszont az, hogy igy megegyszer atneztem, hogy pontosan mi is a volume Docker-nel._
+
+Vegul a Jenkins projektnel beallitottam meg egy `build step`-et felhasznalva a mar korabban emlitett plugin-t (https://getintodevops.com/blog/the-simple-way-to-run-docker-in-docker-for-ci[Creating a Jenkins Docker container, that can run Docker])(ehhez eloszor meg letre kellet hoznom a Jenkinks-ben egy globalis Credential-t a DockerHub-os adataimmal):
+
+*TODO* kep docker plugin
+
+Az eredmeny: a build sikeresen lefutott es a letrejott Docker image felkerult a DockerHub repo-ba:
+
+*TODO* kep dockerhub repo
+
+*Deploy to AWS Elastic Beanstalk*
+
+
