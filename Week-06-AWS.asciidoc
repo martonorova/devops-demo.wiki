@@ -3,6 +3,17 @@
 * AWS registration
 * automate:  CI pipeline -> jar -> Docker Image -> DockerHub -> deploy with Elastic Beanstalk
 
+*Useful links*
+
+* https://medium.com/@gustavo.guss/jenkins-building-docker-image-and-sending-to-registry-64b84ea45ee9[Creating and pushing Docker Image (Jenkins pipeline)]
+
+* https://wiki.jenkins.io/display/JENKINS/Docker+build+step+plugin[Docker build step plugin for Jenkins]
+
+* https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/create_deploy_docker_image.html[Docker on AWS Elastic Beanstalk]
+
+* https://stackoverflow.com/questions/46826166/elastic-beanstalk-docker-app-cannot-connect-to-mysql[AWS Elastic Beanstalk Docker + MySQL in RDS]
+
+
 _*Hungarian documentation of the tasks*_
 
 *AWS regisztracio*
