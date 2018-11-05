@@ -16,7 +16,7 @@
 * https://stackoverflow.com/questions/46826166/elastic-beanstalk-docker-app-cannot-connect-to-mysql[AWS Elastic Beanstalk Docker + MySQL in RDS]
 
 
-_*Hungarian documentation of the tasks*_
+*_Hungarian documentation of the tasks_*
 
 *AWS regisztracio*
 
