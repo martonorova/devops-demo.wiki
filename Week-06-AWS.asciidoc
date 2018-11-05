@@ -20,11 +20,13 @@ _*Hungarian documentation of the tasks*_
 
 *AWS regisztracio*
 
-*TODO* kep
+image::https://github.com/martonorova/devops-demo/blob/master/docs/06/aws_reg.png[AWS reg]
 
 *AWS Launch a virtual machine tutorial*
 
-*TODO* kep
+image::https://github.com/martonorova/devops-demo/blob/master/docs/06/aws_vm_tutorial.png[AWS VM tutorial]
+
+image::https://github.com/martonorova/devops-demo/blob/master/docs/06/ec2_amazon_linux_AMI.png[ec2_linux_ami_login]
 
 *Automatikus Docker image keszites*
 
@@ -52,11 +54,11 @@ _Megjegyzes: Eloszor ugy probalkoztam, hogy  a korabbi Jenkins kontener volume-h
 
 Vegul a Jenkins projektnel beallitottam meg egy `build step`-et felhasznalva a mar korabban emlitett plugin-t (https://getintodevops.com/blog/the-simple-way-to-run-docker-in-docker-for-ci[Creating a Jenkins Docker container, that can run Docker])(ehhez eloszor meg letre kellet hoznom a Jenkinks-ben egy globalis Credential-t a DockerHub-os adataimmal):
 
-*TODO* kep docker plugin
+image::https://github.com/martonorova/devops-demo/blob/master/docs/06/jenkins_docker_plugin_conf.png[docker plugin jenkins]
 
 Az eredmeny: a build sikeresen lefutott es a letrejott Docker image felkerult a DockerHub repo-ba:
 
-*TODO* kep dockerhub repo
+image::https://github.com/martonorova/devops-demo/blob/master/docs/06/dockerhub_repo.png[dockerHub repo upload]
 
 *Deploy to AWS Elastic Beanstalk*
 
