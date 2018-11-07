@@ -62,6 +62,20 @@ image::https://github.com/martonorova/devops-demo/blob/master/docs/06/dockerhub_
 
 *Deploy to AWS Elastic Beanstalk*
 
+Az AWS Console-on kikerestem az Elastic Beanstalk-ot, majd letrehoztam egy uj alkalmazast.
+
+*TODO* kep awseb_create_app
+
+Ezutan letrehoztam egy uj _Environment_-t, platformnak a Docker-t valasztottam majd feltoltottem a Dockerrun.aws.json fajlt (https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/create_deploy_docker_image.html[Single Container Docker Configuration]
+
+*TODO* kep create_web_server_environment
+
+A kovetkezo lepesben kivalasztottam, hogy egy webszervert szeretnek csinalni:
+
+*TODO* kep select_environment_tier
+
+
+
 
 
 
