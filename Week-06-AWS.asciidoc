@@ -64,12 +64,11 @@ image::https://github.com/martonorova/devops-demo/blob/master/docs/06/dockerhub_
 
 Az AWS Console-on kikerestem az Elastic Beanstalk-ot, majd letrehoztam egy uj alkalmazast.
 
-*TODO* kep awseb_create_app
-
+image::https://github.com/martonorova/devops-demo/blob/master/docs/06/awseb_create_app.png[awseb_create_app]
 
 A kovetkezo lepesben kivalasztottam, hogy egy webszervert szeretnek csinalni:
 
-*TODO* kep select_environment_tier
+image::https://github.com/martonorova/devops-demo/blob/master/docs/06/select_environment_tier.png[select env tier]
 
 Ezutan letrehoztam egy uj _Environment_-t, platformnak a Docker-t valasztottam majd feltoltottem a Dockerrun.aws.json fajlt (https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/create_deploy_docker_image.html[Single Container Docker Configuration]
 
@@ -96,12 +95,11 @@ Ezutan letrehoztam egy uj _Environment_-t, platformnak a Docker-t valasztottam m
 }
 ----
 
-*TODO* kep create_web_server_environment
-
+image::https://github.com/martonorova/devops-demo/blob/master/docs/06/create_web_server_environment.png[create webserver env]
 
 Ezutan hozzakapcsoltam az environmenthez egy MySQL adatbazist, amelyben az alkalmazas a lefuttatott szimulaciokat tarolja:
 
-*TODO* kep database_setup
+image::https://github.com/martonorova/devops-demo/blob/master/docs/06/database_setup.png[RDS setup]
 
 Ehhez meg modositottam az https://github.com/martonorova/devops-demo/blob/master/src/main/resources/application.properties[application.properties] fajlt, hogy felhasznalja az RDS nyujtotta kornyezeti valtozokat.
 
@@ -127,7 +125,7 @@ server.port=5000
 
 Az environment sikeresen letrejott:
 
-*TODO* kep devops-demo_proto_dashboard
+image::https://github.com/martonorova/devops-demo/blob/master/docs/06/devops-demo_proto_dashboard.png[devops-demo proto dashboard]
 
 Az alkalmazas tesztelesehez az alabbi JSON-t kuldtem el a szerver cimere (devopsdemoproto.eu-central-1.elasticbeanstalk.com/simulate):
 
@@ -148,7 +146,7 @@ Az alkalmazas tesztelesehez az alabbi JSON-t kuldtem el a szerver cimere (devops
 
 Majd lekerdezve a lefuttatott szimulaciokat:
 
-*TODO* kep test_devopdemoproto
+image::https://github.com/martonorova/devops-demo/blob/master/docs/06/test_devopsdemoproto.png[test devopdemoproto]
 
 Lathatoan az alkalmazas mukodik es az adatbazisban is helyesen tarolodnak a rekordok.
 
