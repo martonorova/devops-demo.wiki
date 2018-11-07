@@ -152,6 +152,8 @@ Majd lekerdezve a lefuttatott szimulaciokat:
 
 Lathatoan az alkalmazas mukodik es az adatbazisban is helyesen tarolodnak a rekordok.
 
+_Megjegyzes: A fenti eredmeny tobbszori probalkozas eredmenye, sokaig az okozott problemat, hogy a logok alapjan a Spring Boot lathatoan eindult es tudott csatlakozni az alkalmazashoz, azonban a portok nem voltak jol beallitva. Az AWS EB nginx-t hasznal, ezert at kellet allitani a Spring Boot alapertlemezett 8080-as portjat 5000-re_
+
 
 
  
