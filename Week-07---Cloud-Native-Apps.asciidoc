@@ -1,0 +1,158 @@
+*Tasks*
+
+* Check out and play with a Vert.x sample project (https://github.com/abelhegedus/vertx-web-openapi-swaggerui-example[Vert.x-web-OpenAP- SwaggerUI-example])
+* Integrate it into own build/development pipeline
+* Preferably extend/change the code a bit
+
+*_Hungarian documentation of the tasks_*
+
+*Az alkalmazas futtatasa, buildelese*
+
+Az alkalmazas ay IntelliJ IDE-bol inditva tokeletesen mukodott.
+
+_**Megjegyzes:** a feladathoz tartozo kod ebben a repoban van: https://github.com/martonorova/devops-demo-vertx[devops-demo-vertx]_
+
+image::https://github.com/martonorova/devops-demo/blob/master/docs/07/webserver_from_intellij.png[webserver_started_from_intellij]
+
+image::https://github.com/martonorova/devops-demo/blob/master/docs/07/api_helloMessage.png[helloMessage]
+
+Azonban amikor a parancssorbol buildeltem (`./gradlew build`) majd futtattam (`java -jar <jar-file-nev>.jar`) akkor eloszor ezt a hibat dobta:
+
+[source,bash]
+----
+no main manifest attribute, in build/libs/vertx-web-openapi-swaggerui-example-0.1-SNAPSHOT.jar
+----
+
+Ezt a problemat ugy orvosoltam, hogy a kiegeszitettem a https://github.com/martonorova/devops-demo-vertx/blob/master/build.gradle.kts[build.gradle.kts] fajlt a kovetkezo koddal:
+
+[source,groovy]
+----
+val fatJar = task("fatJar", type = Jar::class) {
+//    baseName = application.applicationName
+    manifest {
+        attributes["Main-Class"] = "WebServerKt"
+    }
+    from(configurations.runtime.map {
+        if (it.isDirectory) it else zipTree(it)
+    })
+    with(tasks["jar"] as CopySpec)
+}
+
+tasks {
+    "build" {
+        dependsOn(fatJar)
+    }
+}
+----
+
+Ezutan egy masik hibaba utkoztem:
+
+----
+Exception in thread "main" java.lang.NoClassDefFoundError: io/vertx/core/logging/LoggerFactory
+	at WebServerKt.main(WebServer.kt:115)
+Caused by: java.lang.ClassNotFoundException: io.vertx.core.logging.LoggerFactory
+	at java.base/jdk.internal.loader.BuiltinClassLoader.loadClass(BuiltinClassLoader.java:582)
+	at java.base/jdk.internal.loader.ClassLoaders$AppClassLoader.loadClass(ClassLoaders.java:190)
+	at java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:499)
+	... 1 more
+----
+
+Ennek a megoldasara sokfele dolgot kiprobaltam, de sajnos nem jutottam tovabb.
+
+*Integralas a sajat build/deployment kornyezetbe*
+
+A fent emlitett ok miatt a program futtatasa nem sikerult parancssorbol ezert csak a build-elest automatizaltam Jenkins-en:
+
+image::https://github.com/martonorova/devops-demo/blob/master/docs/07/vertx_jenkins_build.png[vertx_build_jenkins]
+
+Itt is elojott egy ismeros problema, a `gradlew` fajlt futtathatova kellett tenni ahhoz, hogy lefusson a build.
+
+*Kis modositasok a kodban*
+
+`GET /visitorBook`
+
+A `/visitorBook` endpoint-ot kibovitettem egy `GET` metodussal, ami a valaszban visszaadja az osszes nevet a latogatok konyvebol. 
+
+A `my-api.yaml`-ban elvegzett modositasok:
+
+[source,yaml]
+----
+/visitorBook:
+    get:
+      summary: Get all the names in the visitor book
+      operationId: getVisitorBook
+      tags: 
+        - extra tag
+      description: Return all names in the visitor book
+      responses:
+        '200':
+          description: Names in the visitor book returned
+          content:
+            application/json:
+              schema:
+                required:
+                  - visitors
+                properties:
+                  visitors:
+                    type: array
+                    items:
+                      type: string
+                      example: 'Visitor'
+        default:
+          $ref: '#/components/responses/UnexpectedError'
+----
+
+A `WebServer.kt` kigeszitese:
+
+[source,kotlin]
+----
+addHandlerByOperationId("getVisitorBook") {
+                    logger.info("getVisitorBook called")
+                    val jsonObject = JsonObject.mapFrom(VisitorList(visitors))
+                    it.response().end(jsonObject.encodePrettily())
+                }
+----
+
+Tovabba probalkoztam egy olyan endpoint bevezetesebvel is, melyben meg lehet adni egy a konyvbol kitorlendo nevet, azonban ez a funkcio meg nem mukodik.
+
+A modositasok:
+
+A `my-api.yaml`-ban elvegzett modositasok:
+
+[source,yaml]
+----
+  /visitorBook/{visitorName}:
+    delete:
+      summary: Delete name from visitor book
+      operationId: deleteNameFromVisitorBook
+      parameters:
+      - in: path
+        name: visitorName
+        schema:
+          type: string
+        required: true
+        description: name of the visitor to remove from visitor book
+      responses:
+        '200':
+          description: Name removed from visitor book
+        default:
+          $ref: '#/components/responses/UnexpectedError'
+----
+
+A `WebServer.kt` kigeszitese:
+
+[source,kotlin]
+----
+                addHandlerByOperationId("deleteNameFromVisitorBook") {
+                    val params: RequestParameters = it.get("parsedParameters")
+                    val name = params.body().jsonObject.getString("userName")
+                    logger.info("deleteNameFromVisitorBook called with $name")
+
+                    visitors.remove(name)
+                    it.response().setStatusMessage("$name removed from visitor book").setStatusCode(200).end(JsonObject().put("message", "done").encodePrettily())
+                }
+----
+
+A hiba:
+
+image::https://github.com/martonorova/devops-demo/blob/master/docs/07/parambody_mustnotbe_null.png[parambodynull]
