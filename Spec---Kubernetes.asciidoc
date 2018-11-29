@@ -1,0 +1,8 @@
+*Tasks*
+
+* Learn about K8s architecture
+* Learn about K8s core functions
+* Complete a getting started guide
+* Start a helloworld REST API in Kubernetes
+
+*_Hungarian documentation of the tasks_*
