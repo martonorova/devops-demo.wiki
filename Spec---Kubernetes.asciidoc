@@ -6,3 +6,37 @@
 * Start a helloworld REST API in Kubernetes
 
 *_Hungarian documentation of the tasks_*
+
+*Kubernetes alapok*
+
+Az alapok megismeresehez ezt a tutorial-t csinaltam vegig: https://kubernetes.io/docs/tutorials/kubernetes-basics/[Kubernetes basics]
+
+*HelloWorld REST API Kubernetes-en*
+
+Eloszor elkeszitettem egy Docker image-t (https://www.callicoder.com/spring-boot-docker-example/[Dockerizing a Spring Boot app]), amely egy egyszeru Spring Boot alapu webalkalmazast tartalmaz (https://spring.io/guides/gs/rest-service/[Spring RESTful Web Application]). Ezt az image-t feltoltottem a DockerHub-ra a `docker push morova/rest-hello` paranccsal.
+
+Ezutan tobbek kozott a fent emlitett tutorial alapjan a kovetkezo lepeseket hajtottam vegre:
+
+. Feltelepitettem a kubectl-t (https://kubernetes.io/docs/tasks/tools/install-kubectl/[Install kubectl])
+.. Use the Kubernetes command-line tool, kubectl, to deploy and manage applications on Kubernetes. Using kubectl, you can inspect cluster resources; create, delete, and update components; look at your new cluster; and bring up example apps.
+. Feltelepitettem a Minikube-ot (https://kubernetes.io/docs/tasks/tools/install-minikube/[Install Minikube])
+.. Minikube is a tool that makes it easy to run Kubernetes locally. Minikube runs a single-node Kubernetes cluster inside a VM on your laptop for users looking to try out Kubernetes or develop with it day-to-day.
+. Elinditottam a Minikube-t
+.. `minikube start`
+. Letrehoztam egy `Deployment`-et a `kubectl run --image=rest-hello morova/rest-hello:latest --port=8080` paranccsal.
+
+----
+~$ kubectl get deployments
+NAME         DESIRED   CURRENT   UP-TO-DATE   AVAILABLE   AGE
+rest-hello   1         1         1            1           17m
+
+$ kubectl get pods
+NAME                         READY   STATUS    RESTARTS   AGE
+rest-hello-5c5cc4469-qws5z   1/1     Running   1          2h
+----
+
+. Letrehoztam egy `Service`-t a `kubectl expose deployment/rest-hello --type="NodePort" --port 8080` paranccsal.
+.. NodePort - Exposes the Service on the same port of each selected Node in the cluster using NAT. Makes a Service accessible from outside the cluster using <NodeIP>:<NodePort>. Superset of ClusterIP.
+
+
+
