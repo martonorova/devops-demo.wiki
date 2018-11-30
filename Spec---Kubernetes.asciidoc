@@ -9,6 +9,8 @@
 
 *Kubernetes architektura*
 
+image::https://d33wubrfki0l68.cloudfront.net/518e18713c865fe67a5f23fc64260806d72b38f5/61d75/images/docs/post-ccm-arch.png[k8s arch with ccm]
+
 image::https://github.com/martonorova/devops-demo/blob/master/docs/spec/kubernetes_arch.png[Kubernetes architecture]
 
 *Kubernetes alapok*
