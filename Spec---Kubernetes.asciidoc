@@ -17,13 +17,12 @@ Eloszor elkeszitettem egy Docker image-t (https://www.callicoder.com/spring-boot
 
 Ezutan tobbek kozott a fent emlitett tutorial alapjan a kovetkezo lepeseket hajtottam vegre:
 
-. Feltelepitettem a kubectl-t (https://kubernetes.io/docs/tasks/tools/install-kubectl/[Install kubectl])
-.. Use the Kubernetes command-line tool, kubectl, to deploy and manage applications on Kubernetes. Using kubectl, you can inspect cluster resources; create, delete, and update components; look at your new cluster; and bring up example apps.
-. Feltelepitettem a Minikube-ot (https://kubernetes.io/docs/tasks/tools/install-minikube/[Install Minikube])
-.. Minikube is a tool that makes it easy to run Kubernetes locally. Minikube runs a single-node Kubernetes cluster inside a VM on your laptop for users looking to try out Kubernetes or develop with it day-to-day.
-. Elinditottam a Minikube-t
-.. `minikube start`
-. Letrehoztam egy `Deployment`-et a `kubectl run --image=rest-hello morova/rest-hello:latest --port=8080` paranccsal.
+* Feltelepitettem a kubectl-t (https://kubernetes.io/docs/tasks/tools/install-kubectl/[Install kubectl])
+** Use the Kubernetes command-line tool, kubectl, to deploy and manage applications on Kubernetes. Using kubectl, you can inspect cluster resources; create, delete, and update components; look at your new cluster; and bring up example apps.
+* Feltelepitettem a Minikube-ot (https://kubernetes.io/docs/tasks/tools/install-minikube/[Install Minikube])
+** Minikube is a tool that makes it easy to run Kubernetes locally. Minikube runs a single-node Kubernetes cluster inside a VM on your laptop for users looking to try out Kubernetes or develop with it day-to-day.
+* Elinditottam a Minikube-t a `minikube start` paranccsal
+* Letrehoztam egy `Deployment`-et a `kubectl run --image=rest-hello morova/rest-hello:latest --port=8080` paranccsal.
 
 ----
 ~$ kubectl get deployments
@@ -35,8 +34,81 @@ NAME                         READY   STATUS    RESTARTS   AGE
 rest-hello-5c5cc4469-qws5z   1/1     Running   1          2h
 ----
 
-. Letrehoztam egy `Service`-t a `kubectl expose deployment/rest-hello --type="NodePort" --port 8080` paranccsal.
-.. NodePort - Exposes the Service on the same port of each selected Node in the cluster using NAT. Makes a Service accessible from outside the cluster using <NodeIP>:<NodePort>. Superset of ClusterIP.
+* Letrehoztam egy `Service`-t a `kubectl expose deployment/rest-hello --type="NodePort" --port 8080` paranccsal.
+** NodePort - Exposes the Service on the same port of each selected Node in the cluster using NAT. Makes a Service accessible from outside the cluster using <NodeIP>:<NodePort>. Superset of ClusterIP.
 
+----
+$ kubectl describe services/rest-hello
+Name:                     rest-hello
+Namespace:                default
+Labels:                   run=rest-hello
+Annotations:              <none>
+Selector:                 run=rest-hello
+Type:                     NodePort
+IP:                       10.106.24.8
+Port:                     <unset>  8080/TCP
+TargetPort:               8080/TCP
+NodePort:                 <unset>  32243/TCP
+Endpoints:                172.17.0.5:8080
+Session Affinity:         None
+External Traffic Policy:  Cluster
+Events:                   <none>
+----
 
+* Majd kiprobaltam az alkalmazast, mukodott:
 
+[source,bash]
+----
+$ curl $(minikube ip):$NODE_PORT/greeting
+{"id":1,"content":"Hello, World!"}
+$ curl $(minikube ip):$NODE_PORT/greeting?name=Valaki
+{"id":2,"content":"Hello, Valaki!"}
+----
+
+* Ezutan skalaztam az alkalmazast a `kubectl scale deployments/rest-hello --replicas=4` paranccsal.
+
+Az eredmeny:
+----
+$ kubectl get deployments
+NAME         DESIRED   CURRENT   UP-TO-DATE   AVAILABLE   AGE
+rest-hello   4         4         4            3           2h
+
+$ kubectl get pods -o wide
+NAME                         READY   STATUS    RESTARTS   AGE   IP           NODE
+rest-hello-5c5cc4469-mtfcr   1/1     Running   0          44s   172.17.0.8   minikube
+rest-hello-5c5cc4469-qws5z   1/1     Running   1          2h    172.17.0.5   minikube
+rest-hello-5c5cc4469-w45nk   1/1     Running   0          44s   172.17.0.6   minikube
+rest-hello-5c5cc4469-zl9q9   1/1     Running   0          44s   172.17.0.7   minikube
+----
+
+Lathatoan a 3 tovabbi pod sikeresen letrejott (mindegyik a `minikube` node-n van, hiszen a Minikube 1db node-os cluster-t biztosit.
+
+Az alkalmazast kiprobalva:
+
+[source,bash]
+----
+$ curl $(minikube ip):$NODE_PORT/greeting
+{"id":1,"content":"Hello, World!"}
+$ curl $(minikube ip):$NODE_PORT/greeting
+{"id":2,"content":"Hello, World!"}
+$ curl $(minikube ip):$NODE_PORT/greeting
+{"id":1,"content":"Hello, World!"}
+$ curl $(minikube ip):$NODE_PORT/greeting
+{"id":3,"content":"Hello, World!"}
+$ curl $(minikube ip):$NODE_PORT/greeting
+{"id":1,"content":"Hello, World!"}
+$ curl $(minikube ip):$NODE_PORT/greeting
+{"id":4,"content":"Hello, World!"}
+$ curl $(minikube ip):$NODE_PORT/greeting
+{"id":2,"content":"Hello, World!"}
+$ curl $(minikube ip):$NODE_PORT/greeting
+{"id":2,"content":"Hello, World!"}
+$ curl $(minikube ip):$NODE_PORT/greeting
+{"id":5,"content":"Hello, World!"}
+$ curl $(minikube ip):$NODE_PORT/greeting
+{"id":3,"content":"Hello, World!"}
+$ curl $(minikube ip):$NODE_PORT/greeting
+{"id":3,"content":"Hello, World!"}
+----
+
+Az uzenetekben az `id` generalasa alkalmazas peldanyonkent egyedi, ezert nem folytonos ay `id`-k erteke. Ebbol latszik, hogy mukodik a `Load Balancer` es hogy valoban tobb peldanyban fut az alkalmazas.
