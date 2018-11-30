@@ -7,6 +7,10 @@
 
 *_Hungarian documentation of the tasks_*
 
+*Kubernetes architektura*
+
+image::https://github.com/martonorova/devops-demo/blob/master/docs/spec/kubernetes_arch.png[Kubernetes architecture]
+
 *Kubernetes alapok*
 
 Az alapok megismeresehez ezt a tutorial-t csinaltam vegig: https://kubernetes.io/docs/tutorials/kubernetes-basics/[Kubernetes basics]
@@ -64,6 +68,10 @@ $ curl $(minikube ip):$NODE_PORT/greeting
 $ curl $(minikube ip):$NODE_PORT/greeting?name=Valaki
 {"id":2,"content":"Hello, Valaki!"}
 ----
+
+Dashboard:
+
+image::https://github.com/martonorova/devops-demo/blob/master/docs/spec/minikube-dashboard.png[dasboard]
 
 * Ezutan skalaztam az alkalmazast a `kubectl scale deployments/rest-hello --replicas=4` paranccsal.
 
